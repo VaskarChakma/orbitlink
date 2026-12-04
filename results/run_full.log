@@ -1,0 +1,45 @@
+behaviour logs ready 1s; train samples 96000
+heuristics done 2s
+CF / seq / GBM done 255s
+  Context MLP seed 0  warm hit1 0.669  closed warm u 0.6124 cold u 0.6488  (270s)
+  Context MLP seed 1  warm hit1 0.669  closed warm u 0.6188 cold u 0.6399  (286s)
+  Context MLP seed 2  warm hit1 0.685  closed warm u 0.6282 cold u 0.6364  (301s)
+  Context + telemetry seq. seed 0  warm hit1 0.685  closed warm u 0.6342 cold u 0.6481  (334s)
+  Context + telemetry seq. seed 1  warm hit1 0.694  closed warm u 0.6253 cold u 0.6665  (367s)
+  Context + telemetry seq. seed 2  warm hit1 0.684  closed warm u 0.6234 cold u 0.6453  (400s)
+  Context + vessel history seed 0  warm hit1 0.733  closed warm u 0.6859 cold u 0.6964  (636s)
+  Context + vessel history seed 1  warm hit1 0.736  closed warm u 0.6901 cold u 0.7009  (870s)
+  Context + vessel history seed 2  warm hit1 0.744  closed warm u 0.6873 cold u 0.7025  (1096s)
+  Hybrid (full) seed 0  warm hit1 0.757  closed warm u 0.6944 cold u 0.7012  (1350s)
+  Hybrid (full) seed 1  warm hit1 0.743  closed warm u 0.6926 cold u 0.7064  (1605s)
+  Hybrid (full) seed 2  warm hit1 0.747  closed warm u 0.6927 cold u 0.7052  (1853s)
+{"seeds": [0, 1, 2], "epochs": 6, "train_samples": 96000, "latency_ms_median": 1.0381550000602147, "latency_ms_p95": 1.224955499878888, "hybrid_params": 127617, "runtime_s": 1868.266010761261}
+
+OFFLINE (test_warm / test_cold): hit@1  ndcg@3  mrr  regret
+Random                       0.201 0.644 0.453 0.4404  0.205 0.642 0.457 0.4428
+Max elevation                0.388 0.780 0.582 0.1725  0.371 0.783 0.578 0.2044
+Utility function             0.459 0.723 0.669 0.3226  0.468 0.753 0.677 0.2969
+Collaborative filtering      0.403 0.793 0.613 0.2038  0.422 0.770 0.613 0.2121
+Sequential only              0.416 0.790 0.608 0.1626  0.396 0.794 0.602 0.1959
+Context GBM                  0.704 0.959 0.838 0.0291  0.631 0.936 0.790 0.0752
+Context MLP                  0.674 0.939 0.819 0.0619  0.660 0.940 0.810 0.0721
+Context + telemetry seq.     0.688 0.936 0.826 0.0616  0.669 0.942 0.817 0.0750
+Context + vessel history     0.738 0.971 0.858 0.0236  0.721 0.973 0.846 0.0283
+Hybrid (full)                0.749 0.970 0.864 0.0236  0.737 0.974 0.854 0.0270
+
+CLOSED LOOP (warm | cold): utility thr outage% ho/h inter/h viol% cost
+Random                       0.3247   47.4 13.27  194.5  83.6  3.10 3.03 | 0.3488   47.1  9.69  193.1  84.0  4.45 2.71
+GEO only                     0.1934   13.9 11.39    0.4   0.0  0.00 3.61 | 0.1814   16.5  3.95    0.4   0.0  0.00 5.01
+Max elevation                0.6564   77.3  2.20   36.0   0.0  4.63 3.06 | 0.6581   75.8  4.05   37.0   0.0  6.61 2.61
+Rule-based SD-WAN            0.6847   69.1  1.55   26.9   0.8  0.00 2.82 | 0.6822   64.5  3.17   28.3   0.9  0.00 2.27
+Utility function             0.6060   66.4 10.72   43.3   1.9  0.91 2.66 | 0.6498   71.5  7.56   52.1   2.3  2.10 2.29
+Oracle                       0.7185   65.8  1.63   30.1   1.3  0.84 2.70 | 0.7213   69.9  1.75   35.1   3.6  1.83 2.27
+Collaborative filtering      0.5973   57.8  4.76   42.4  11.3  0.68 2.80 | 0.6083   64.2  5.92   37.6  11.2  0.00 2.33
+Sequential only              0.6497   74.8  2.85   34.3   0.0  2.81 3.04 | 0.6597   72.8  4.85   35.1   0.0  4.85 2.48
+Context GBM                  0.6755   62.9  4.35   42.6   4.0  0.76 2.68 | 0.6412   64.7  7.03   49.5   4.5  1.59 2.29
+Context MLP                  0.6124   58.0 10.18   39.0   3.4  0.84 2.62 | 0.6488   64.4  7.22   44.5   3.0  1.64 2.24
+Context + telemetry seq.     0.6342   57.9  8.36   35.7   2.4  0.77 2.62 | 0.6481   64.8  7.45   40.1   2.4  1.58 2.22
+Context + vessel history     0.6859   64.8  3.76   43.5   2.1  0.90 2.73 | 0.6964   68.6  3.35   49.8   3.9  1.59 2.29
+Hybrid (full)                0.6944   64.9  3.32   42.5   1.6  0.80 2.70 | 0.7012   69.7  3.27   45.7   3.2  1.48 2.32
+Hybrid (full) seed0          0.6944   64.9  3.32   42.5   1.6  0.80 2.70 | 0.7012   69.7  3.27   45.7   3.2  1.48 2.32
+Hybrid + rule filter         0.6919   64.4  3.34   42.1   1.6  0.00 2.70 | 0.6981   68.8  3.27   44.9   3.0  0.00 2.30
